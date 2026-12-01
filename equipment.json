@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "Title": "Meta Quest 3",
+    "Category": "VR",
+    "SerialNumber": "VR-001",
+    "PricePerDay": 1200,
+    "IsRented": false,
+    "Renter": null,
+    "RentalDays": 0
+  },
+  {
+    "Id": 2,
+    "Title": "PlayStation 5",
+    "Category": "Consoles",
+    "SerialNumber": "PS5-002",
+    "PricePerDay": 900,
+    "IsRented": true,
+    "Renter": "Алексей Холодов",
+    "RentalDays": 3
+  },
+  {
+    "Id": 3,
+    "Title": "DJI Mini 4 Pro",
+    "Category": "Drones",
+    "SerialNumber": "DRN-003",
+    "PricePerDay": 1800,
+    "IsRented": false,
+    "Renter": null,
+    "RentalDays": 0
+  },
+  {
+    "Id": 4,
+    "Title": "Sony A6400",
+    "Category": "Cameras",
+    "SerialNumber": "CAM-004",
+    "PricePerDay": 1500,
+    "IsRented": true,
+    "Renter": "Юлия Кузнецова",
+    "RentalDays": 5
+  },
+  {
+    "Id": 5,
+    "Title": "Lenovo Legion 5",
+    "Category": "Laptops",
+    "SerialNumber": "LPT-005",
+    "PricePerDay": 1400,
+    "IsRented": false,
+    "Renter": null,
+    "RentalDays": 0
+  },
+  {
+    "Id": 6,
+    "Title": "Epson EB-FH06",
+    "Category": "VR",
+    "SerialNumber": "VR-003",
+    "PricePerDay": 1100,
+    "IsRented": true,
+    "Renter": "ООО Медиа",
+    "RentalDays": 2
+  },
+  {
+    "Id": 7,
+    "Title": "Xbox Series X",
+    "Category": "Consoles",
+    "SerialNumber": "XBX-007",
+    "PricePerDay": 850,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
+  },
+  {
+    "Id": 8,
+    "Title": "GoPro HERO13",
+    "Category": "Action Cameras",
+    "SerialNumber": "GPR-008",
+    "PricePerDay": 750,
+    "IsRented": true,
+    "Renter": "Дмитрий Волков",
+    "RentalDays": 7
+  }
+]

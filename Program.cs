@@ -14,9 +14,6 @@ namespace WebApplication37
 
             // Configure the HTTP request pipeline.
 
-            app.UseAuthorization();
-
-
             app.MapControllers();
 
             app.Run();
