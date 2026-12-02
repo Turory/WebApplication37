@@ -8,6 +8,7 @@ namespace WebApplication37
 
             // Add services to the container.
 
+            builder.WebHost.UseUrls("http://0.0.0.0:5555");
             builder.Services.AddControllers();
 
             var app = builder.Build();

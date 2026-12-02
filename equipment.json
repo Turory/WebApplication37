@@ -6,65 +6,55 @@
     "SerialNumber": "VR-001",
     "PricePerDay": 1200,
     "IsRented": false,
-    "Renter": null,
+    "Renter": "",
     "RentalDays": 0
-  },
-  {
-    "Id": 2,
-    "Title": "PlayStation 5",
-    "Category": "Consoles",
-    "SerialNumber": "PS5-002",
-    "PricePerDay": 900,
-    "IsRented": true,
-    "Renter": "Алексей Холодов",
-    "RentalDays": 3
   },
   {
     "Id": 3,
-    "Title": "DJI Mini 4 Pro",
-    "Category": "Drones",
-    "SerialNumber": "DRN-003",
-    "PricePerDay": 1800,
-    "IsRented": false,
-    "Renter": null,
-    "RentalDays": 0
+    "Title": "Valve Index",
+    "Category": "VR",
+    "SerialNumber": "VR-015",
+    "PricePerDay": 1500,
+    "IsRented": true,
+    "Renter": "\u0410\u043B\u0435\u043A\u0441\u0430\u043D\u0434\u0440 \u0418\u0432\u0430\u043D\u043E\u0432",
+    "RentalDays": 5
   },
   {
     "Id": 4,
     "Title": "Sony A6400",
-    "Category": "Cameras",
-    "SerialNumber": "CAM-004",
-    "PricePerDay": 1500,
+    "Category": "PhotoAndVideo",
+    "SerialNumber": "PV-002",
+    "PricePerDay": 1800,
     "IsRented": true,
-    "Renter": "Юлия Кузнецова",
+    "Renter": "\u042E\u043B\u0438\u044F \u041A\u0443\u0437\u043D\u0435\u0446\u043E\u0432\u0430",
     "RentalDays": 5
   },
   {
     "Id": 5,
     "Title": "Lenovo Legion 5",
-    "Category": "Laptops",
-    "SerialNumber": "LPT-005",
-    "PricePerDay": 1400,
+    "Category": "Gaming",
+    "SerialNumber": "GM-002",
+    "PricePerDay": 1500,
     "IsRented": false,
-    "Renter": null,
+    "Renter": "",
     "RentalDays": 0
   },
   {
     "Id": 6,
-    "Title": "Epson EB-FH06",
+    "Title": "PlayStation VR2",
     "Category": "VR",
-    "SerialNumber": "VR-003",
+    "SerialNumber": "VR-002",
     "PricePerDay": 1100,
     "IsRented": true,
-    "Renter": "ООО Медиа",
-    "RentalDays": 2
+    "Renter": "\u041E\u041E\u041E \u041C\u0426",
+    "RentalDays": 4
   },
   {
     "Id": 7,
     "Title": "Xbox Series X",
-    "Category": "Consoles",
-    "SerialNumber": "XBX-007",
-    "PricePerDay": 850,
+    "Category": "Gaming",
+    "SerialNumber": "GM-003",
+    "PricePerDay": 1000,
     "IsRented": false,
     "Renter": "",
     "RentalDays": 0
@@ -72,11 +62,21 @@
   {
     "Id": 8,
     "Title": "GoPro HERO13",
-    "Category": "Action Cameras",
-    "SerialNumber": "GPR-008",
-    "PricePerDay": 750,
+    "Category": "PhotoAndVideo",
+    "SerialNumber": "PV-003",
+    "PricePerDay": 800,
     "IsRented": true,
-    "Renter": "Дмитрий Волков",
-    "RentalDays": 7
+    "Renter": "\u042E\u043B\u0438\u044F \u0412\u043E\u043B\u043A\u043E\u0432\u0430",
+    "RentalDays": 29
+  },
+  {
+    "Id": 9,
+    "Title": "Nintendo Switch OLED",
+    "Category": "Gaming",
+    "SerialNumber": "GM-004",
+    "PricePerDay": 650,
+    "IsRented": false,
+    "Renter": "",
+    "RentalDays": 0
   }
 ]

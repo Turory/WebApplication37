@@ -21,7 +21,7 @@ namespace WebApplication37.Controllers
         public IActionResult GetById(int id)
         {
             var res = EquipmentStorage.Load()
-                .FirstOrDefault(e => e.Id == id);
+                .FirstOrDefault(x => x.Id == id);
 
             if (res == null)
                 return NotFound();
@@ -32,7 +32,7 @@ namespace WebApplication37.Controllers
         public IActionResult AvailableEqs(bool rent = false)
         {
             var res = EquipmentStorage.Load()
-                .Where(e => e.IsRented == rent);
+                .Where(x => x.IsRented == rent);
 
             if (res == null)
                 return NotFound();
@@ -43,7 +43,7 @@ namespace WebApplication37.Controllers
         public IActionResult RentedEqs(bool rent = true)
         {
             var res = EquipmentStorage.Load()
-                .Where(e => e.IsRented == rent);
+                .Where(x => x.IsRented == rent);
 
             if (res == null)
                 return NotFound();
@@ -51,21 +51,21 @@ namespace WebApplication37.Controllers
         }
 
         [HttpGet("search")]
-        public IActionResult SearchCategory([FromQuery] string category)
+        public IActionResult SearchByCategory([FromQuery] string category)
         {
             var res = EquipmentStorage.Load()
-                .Where(e => e.Category == category);
+                .Where(x => x.Category.Equals(category, StringComparison.OrdinalIgnoreCase));
 
-            if (res.Any())
-                return Ok(res);
-            return Ok();
+            if (res == null)
+                return Ok();
+            return Ok(res);
         }
 
         [HttpGet("filter")]
-        public IActionResult SearchFilter([FromQuery] int maxPrice)
+        public IActionResult SearchByMPrice([FromQuery] int maxPrice)
         {
             var res = EquipmentStorage.Load()
-                .FirstOrDefault(e => e.PricePerDay <= maxPrice);
+                .Where(x => x.PricePerDay <= maxPrice);
 
             if (res == null)
                 return Ok();
@@ -73,16 +73,17 @@ namespace WebApplication37.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddEq([FromBody] Equipment eq)
+        public IActionResult regEq([FromBody] Equipment eq)
         {
             var eqs = EquipmentStorage.Load();
-            bool idExists = eqs.Any(x =>  x.Id == eq.Id);
 
             if (string.IsNullOrWhiteSpace(eq.Title) ||
                 string.IsNullOrWhiteSpace(eq.Category) ||
-                eq.PricePerDay >= 0)
+                string.IsNullOrWhiteSpace(eq.SerialNumber) ||
+                eq.PricePerDay <= 0)
                 return BadRequest();
-            if (idExists)
+
+            if (eqs.Any(x => x.SerialNumber == eq.SerialNumber))
                 return Conflict();
 
             eq.Id = eqs.Count == 0 ? 1 : eqs.Max(x => x.Id) + 1;
@@ -93,7 +94,131 @@ namespace WebApplication37.Controllers
             EquipmentStorage.Save(eqs);
 
             return Created($"/api/equipment/{eq.Id}", eq);
-
         }
+
+        [HttpPut("{id}")]
+        public IActionResult ChangeEq(int id, [FromBody] Equipment updated)
+        {
+            var eqs = EquipmentStorage.Load();
+            var eq = eqs.FirstOrDefault(x => x.Id == id);
+
+            if (eq == null)
+                return NotFound();
+            if (eq.IsRented == true)
+                return Conflict();
+
+            if (string.IsNullOrWhiteSpace(updated.Title) ||
+                string.IsNullOrWhiteSpace(updated.Category) ||
+                string.IsNullOrWhiteSpace(updated.SerialNumber) ||
+                updated.PricePerDay <= 0)
+                return BadRequest();
+
+            eq.Title = updated.Title;
+            eq.Category = updated.Category;
+            eq.SerialNumber = updated.SerialNumber;
+            eq.PricePerDay = updated.PricePerDay;
+
+            EquipmentStorage.Save(eqs);
+            return Ok(eq);
+        }
+
+        [HttpDelete("{id:int}")]
+        public IActionResult DeleteEq(int id)
+        {
+            var eqs = EquipmentStorage.Load();
+            var eq = eqs.FirstOrDefault(x => x.Id == id);
+
+            if (eq == null)
+                return NotFound();
+            if (eq.IsRented == true)
+                return Conflict();
+
+            eqs.Remove(eq);
+            EquipmentStorage.Save(eqs);
+            return NoContent();
+        }
+
+        //------
+
+        [HttpPost("{id}/rent")]
+        public IActionResult RentEq(int id, [FromBody] RentRequest rentReq)
+        {
+            var eqs = EquipmentStorage.Load();
+            var eq = eqs.FirstOrDefault(x => x.Id == id);
+
+            if (eq == null)
+                return NotFound();
+            if (eq.IsRented == true)
+                return Conflict();
+
+            if (string.IsNullOrEmpty(rentReq.Renter) ||
+                0 > rentReq.Days || rentReq.Days > 31)
+                return BadRequest();
+
+            eq.Renter = rentReq.Renter;
+            eq.RentalDays = rentReq.Days;
+            eq.IsRented = true;
+            EquipmentStorage.Save(eqs);
+
+            return Ok(new
+            {
+                title = eq.Title,
+                renter = eq.Renter,
+                rentalDays = eq.RentalDays,
+                cost = eq.PricePerDay * eq.RentalDays,
+            });
+        }
+
+        [HttpPost("{id}/return")]
+        public IActionResult ReturnEq(int id)
+        {
+            var eqs = EquipmentStorage.Load();
+            var eq = eqs.FirstOrDefault(x => x.Id == id);
+
+            if (eq == null)
+                return NotFound();
+            if (eq.IsRented == false)
+                return Conflict();
+
+            eq.IsRented = false;
+            eq.Renter = string.Empty;
+            eq.RentalDays = 0;
+            EquipmentStorage.Save(eqs);
+
+            return Ok("вОЗВРАЩЕНО");
+        }
+
+        [HttpGet("statistics")]
+        public IActionResult GetStats()
+        {
+            var eqs = EquipmentStorage.Load();
+
+            int Count = eqs.Count();
+
+            int CountFree = eqs.Count(x => x.IsRented == false);
+            int CountRented = eqs.Count(x => x.IsRented == true);
+
+            decimal AvrPrice = eqs.Average(x => x.PricePerDay);
+
+            string? Name = eqs
+                .Where(x => x.IsRented == false)
+                .MaxBy(x => x.PricePerDay)?
+                .Title;
+
+            decimal All = eqs
+                .Where(x => x.IsRented == true)
+                .Sum(x => x.PricePerDay * x.RentalDays);
+
+            return Ok(new
+            {
+                allEqs = Count,
+                freeEqs = CountFree,
+                rentedEqs = CountRented,
+                averagePrice = AvrPrice,
+                FreeAndExpensive = Name,
+                AllPrice = All,
+            });
+        }
+
     }
 }
